@@ -1,0 +1,41 @@
+//Таблица с музыкальными жанрами
+create table if not exists music_genre(
+	id serial primary key,
+	genre varchar(60) not null
+);
+
+//Таблица с исполнителями
+create table if not exists musician(
+	id serial primary key,
+	musician_name varchar(60) not null
+);
+
+
+//Таблица с альбомами
+create table if not exists album( 
+	id serial primary key,
+	album_name varchar(60) not null
+);
+
+//Таблица с треками
+create table if not exists track( 
+	id serial primary key,
+	track_name varchar(60) not null
+);
+
+//Таблица со сборниками
+create table if not exists collection( 
+	id serial primary key,
+	collection_name varchar(60) not null
+);
+
+//Объединющая таблица жанр-исполнитель
+CREATE TABLE IF NOT EXISTS JanrIspolnitel(
+	music_janr_id INTEGER REFERENCES music_janr(id),
+	ispolnitel_id INTEGER REFERENCES ispolnitel(id),
+	CONSTRAINT pk1 PRIMARY KEY (music_janr_id, ispolnitel_id)
+);
+
+
+
+
